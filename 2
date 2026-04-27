@@ -1,0 +1,66 @@
+import java.util.Scanner;
+
+class Student {
+    String name;
+    int[] marks = new int[3];
+    double average;
+    char grade;
+
+    // Method to calculate average
+    void calculateAverage() {
+        int sum = 0;
+        for (int mark : marks) {
+            sum += mark;
+        }
+        average = sum / 3.0;
+    }
+
+    // Method to assign grade
+    void calculateGrade() {
+        if (average >= 75) {
+            grade = 'A';
+        } else if (average >= 60) {
+            grade = 'B';
+        } else if (average >= 50) {
+            grade = 'C';
+        } else {
+            grade = 'F';
+        }
+    }
+
+    // Method to display report
+    void displayReport() {
+        System.out.println("\n--- Student Report ---");
+        System.out.println("Name: " + name);
+        System.out.println("Marks: " + marks[0] + ", " + marks[1] + ", " + marks[2]);
+        System.out.println("Average: " + average);
+        System.out.println("Grade: " + grade);
+    }
+}
+
+public class StudentGradeSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        Student student = new Student();
+
+        // Input
+        System.out.print("Enter student name: ");
+        student.name = scanner.nextLine();
+
+        System.out.println("Enter marks for 3 subjects:");
+        for (int i = 0; i < 3; i++) {
+            System.out.print("Subject " + (i + 1) + ": ");
+            student.marks[i] = scanner.nextInt();
+        }
+
+        // Processing
+        student.calculateAverage();
+        student.calculateGrade();
+
+        // Output
+        student.displayReport();
+
+        scanner.close();
+    }
+}
